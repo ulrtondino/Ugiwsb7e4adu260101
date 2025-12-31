@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>me&u</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', cursive;
+    }
+
+    body {
+        background: #252030;
+        overflow: hidden;
+        height: 100vh;
+    }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 14px;
+        color: pink;
+        opacity: 0;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0);
+            opacity: 0;
+        }
+        20% {
+            opacity: 0.6;
+        }
+        100% {
+            transform: translateY(-110vh);
+            opacity: 0;
+        }
+    }
+
+    /* Center box */
+    .center-box {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 520px;
+        padding: 40px;
+        text-align: center;
+        border-radius: 20px;
+        border: 2px solid #ff9ad5;
+        box-shadow: 0 0 30px rgba(255, 154, 213, 0.6);
+        background: rgba(80, 0, 60, 0.4);
+        overflow: hidden;
+
+        opacity: 0;
+        transform: translate(-50%, -40%) rotate(-6deg) scale(0.9);
+    }
+
+    #box1 { top: 50%; }
+    #box2 { 
+        background-color: #332233;
+        top: 45%; }
+
+    .title {
+        font-size: 42px;
+        color: #ffb6e6;
+        text-shadow: 0 0 15px pink;
+        position: relative;
+    }
+
+    .subtitle {
+        margin-top: 12px;
+        font-size: 18px;
+        color: #ffd6ef;
+        opacity: 0.9;
+    }
+
+    /* Light sweep effect */
+    .shine {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 60%;
+        height: 100%;
+        background: linear-gradient(
+            120deg,
+            transparent,
+            rgba(255, 200, 230, 0.8),
+            transparent
+        );
+        animation: sweep 4s infinite;
+    }
+
+    @keyframes sweep {
+        0% {
+            left: -100%;
+        }
+        40% {
+            left: 120%;
+        }
+        100% {
+            left: 120%;
+        }
+    }
+
+    @keyframes boxIntro {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -40%) rotate(-6deg) scale(0.9);
+        }
+        100%{
+            opacity: 1;
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1);
+        }
+    }
+
+    @keyframes floatBox {
+        0% {
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1);
+        }
+        50% {
+            transform: translate(-50%, -55%) rotate(-9deg) scale(1);
+        }
+        100% {
+            transform: translate(-50%, -45%) rotate(-6deg) scale(1);
+        }
+    }
+
+    @keyframes floatBox2 {
+        0% {
+            transform: translate(-50%, -50%) rotate(-3deg) scale(1);
+        }
+        50% {
+            transform: translate(-50%, -57%) rotate(-6deg) scale(1);
+        }
+        100% {
+            transform: translate(-50%, -42%) rotate(-2deg) scale(1);
+        }
+    }
+
+    @keyframes fadeOut {
+        from { opacity: 1; }
+        to { opacity: 0; } 
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="center-box" id="box1">
+    <div class="shine"></div>
+    <div class="title" style="font-family:'Forte', 'Times New Roman', 'Arial';">Happy New Year 2026 Dear</div>
+</div>
+
+<div class="center-box" id="box2" style="opacity: 0;">
+    <div class="shine"></div>
+    <div class="title" style="font-size: 28px; font-family: 'Times New Roman', 'Arial';"> 🌻many things you've learned in previous year, some of love💝🙃 and some of hurt😢, may your 2026 be full of surprises🎁🥳 and magic that you miss in the previous year! Say Bye Bye👋 to 2025 dear💐🌻</div>
+</div>
+
+<script>
+    // Generate floating hearts
+    const heartCount = 50;
+    const colors = ["#ff4d4d", "#ffffff", "#ffb6e6"];
+
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+
+        heart.style.color = colors[Math.floor(Math.random() * colors.length)]
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (10 + Math.random() * 18) + "px";
+        heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+        heart.style.animationDelay = Math.random() * 5 + "s";
+        document.body.appendChild(heart);
+    }
+
+    // Box animations
+    const box1 = document.getElementById("box1");
+    const box2 = document.getElementById("box2");
+
+    // Show first box immediately
+    setTimeout(() => {
+        box1.style.animation = "boxIntro 2.5s ease forwards, floatBox 4s ease-in-out infinite alternate";
+    }, 3000);
+
+    // Fade out box 1
+    setTimeout(() => {
+        box1.style.animation += ", fadeOut 1.5s ease forwards";
+    }, 6100);
+
+    // Show second box after 6 seconds
+    setTimeout(() => {
+        box2.style.animation = "boxIntro 2.5s ease forwards, floatBox2 6s ease-in-out infinite alternate";
+    }, 6000);
+</script>
+
+</body>
+</html>
